@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compuestos Iónicos - Guía Interactiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .electron-animation {
+            animation: electronMove 2s ease-in-out infinite;
+        }
+        
+        @keyframes electronMove {
+            0% { transform: translateX(0); opacity: 1; }
+            50% { transform: translateX(50px); opacity: 0.5; }
+            100% { transform: translateX(100px); opacity: 0; }
+        }
+        
+        .ion-glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            to { box-shadow: 0 0 30px rgba(59, 130, 246, 0.8); }
+        }
+        
+        .compound-card {
+            transition: all 0.3s ease;
+        }
+        
+        .compound-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-6 py-8">
+            <h1 class="text-4xl font-bold text-gray-800 text-center mb-4">
+                ⚛️ Compuestos Iónicos
+            </h1>
+            <p class="text-xl text-gray-600 text-center max-w-3xl mx-auto">
+                Descubre cómo se forman los enlaces iónicos y explora sus aplicaciones en la industria alimentaria
+            </p>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-6xl mx-auto px-6 py-6">
+        <div class="flex flex-wrap justify-center gap-4">
+            <button onclick="showTab('formation')" id="tab-formation" class="tab-btn bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                🔬 Formación
+            </button>
+            <button onclick="showTab('examples')" id="tab-examples" class="tab-btn bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors">
+                📋 Ejemplos
+            </button>
+            <button onclick="showTab('simulator')" id="tab-simulator" class="tab-btn bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors">
+                ⚡ Simulador
+            </button>
+        </div>
+    </nav>
+
+    <!-- Formation Tab -->
+    <div id="formation" class="tab-content active max-w-6xl mx-auto px-6 pb-12">
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">
+                ¿Cómo se forman los Compuestos Iónicos?
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-6">
+                    <div class="bg-blue-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-semibold text-blue-800 mb-3">🔄 Proceso de Formación</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            Los elementos metálicos <strong>ceden electrones</strong> (se oxidan) mientras que los no metálicos 
+                            <strong>ganan electrones</strong> (se reducen). Esta transferencia crea iones con cargas opuestas 
+                            que se atraen electrostáticamente.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-green-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-semibold text-green-800 mb-3">⚡ Resultado</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            Se forman <span class="text-red-600 font-semibold">cationes</span> (carga +) y 
+                            <span class="text-blue-600 font-semibold">aniones</span> (carga -) que se unen 
+                            para crear un compuesto neutro y estable.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Ejemplo: NaCl</h3>
+                    <div class="flex items-center justify-center space-x-4">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                                Na
+                            </div>
+                            <p class="text-sm mt-2">Sodio</p>
+                            <p class="text-xs text-gray-600">Cede 1e⁻</p>
+                        </div>
+                        
+                        <div class="electron-animation w-3 h-3 bg-red-500 rounded-full"></div>
+                        
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                                Cl
+                            </div>
+                            <p class="text-sm mt-2">Cloro</p>
+                            <p class="text-xs text-gray-600">Gana 1e⁻</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-6">
+                        <div class="text-2xl font-bold text-gray-800">Na⁺ + Cl⁻ → NaCl</div>
+                        <p class="text-sm text-gray-600 mt-2">Sal de mesa común</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Examples Tab -->
+    <div id="examples" class="tab-content max-w-6xl mx-auto px-6 pb-12">
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">
+                Ejemplos de Compuestos Iónicos
+            </h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- NaCl -->
+                <div class="compound-card bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-xl border border-yellow-200">
+                    <div class="text-center mb-4">
+                        <div class="text-3xl mb-2">🧂</div>
+                        <h3 class="text-xl font-bold text-gray-800">NaCl</h3>
+                        <p class="text-sm text-gray-600">Cloruro de Sodio</p>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="bg-white p-3 rounded-lg">
+                            <p class="text-sm"><strong>Formación:</strong> Na → Na⁺ + e⁻<br>Cl + e⁻ → Cl⁻</p>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <p class="text-sm"><strong>Uso alimentario:</strong> Sal de mesa, conservante natural</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KI -->
+                <div class="compound-card bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-xl border border-purple-200">
+                    <div class="text-center mb-4">
+                        <div class="text-3xl mb-2">💜</div>
+                        <h3 class="text-xl font-bold text-gray-800">KI</h3>
+                        <p class="text-sm text-gray-600">Yoduro de Potasio</p>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="bg-white p-3 rounded-lg">
+                            <p class="text-sm"><strong>Formación:</strong> K → K⁺ + e⁻<br>I + e⁻ → I⁻</p>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <p class="text-sm"><strong>Uso alimentario:</strong> Sal yodada para prevenir deficiencia de yodo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KCl -->
+                <div class="compound-card bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl border border-green-200">
+                    <div class="text-center mb-4">
+                        <div class="text-3xl mb-2">🟢</div>
+                        <h3 class="text-xl font-bold text-gray-800">KCl</h3>
+                        <p class="text-sm text-gray-600">Cloruro de Potasio</p>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="bg-white p-3 rounded-lg">
+                            <p class="text-sm"><strong>Formación:</strong> K → K⁺ + e⁻<br>Cl + e⁻ → Cl⁻</p>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <p class="text-sm"><strong>Uso alimentario:</strong> Sustituto de sal baja en sodio</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MgO -->
+                <div class="compound-card bg-gradient-to-br from-gray-50 to-gray-100 p-6 rounded-xl border border-gray-200">
+                    <div class="text-center mb-4">
+                        <div class="text-3xl mb-2">⚪</div>
+                        <h3 class="text-xl font-bold text-gray-800">MgO</h3>
+                        <p class="text-sm text-gray-600">Óxido de Magnesio</p>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="bg-white p-3 rounded-lg">
+                            <p class="text-sm"><strong>Formación:</strong> Mg → Mg²⁺ + 2e⁻<br>O + 2e⁻ → O²⁻</p>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <p class="text-sm"><strong>Uso:</strong> Antiácido y laxante</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CaO -->
+                <div class="compound-card bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-xl border border-orange-200">
+                    <div class="text-center mb-4">
+                        <div class="text-3xl mb-2">🟠</div>
+                        <h3 class="text-xl font-bold text-gray-800">CaO</h3>
+                        <p class="text-sm text-gray-600">Óxido de Calcio</p>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="bg-white p-3 rounded-lg">
+                            <p class="text-sm"><strong>Formación:</strong> Ca → Ca²⁺ + 2e⁻<br>O + 2e⁻ → O²⁻</p>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <p class="text-sm"><strong>Uso alimentario:</strong> Cal viva, ajuste de acidez</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MgCl2 -->
+                <div class="compound-card bg-gradient-to-br from-teal-50 to-teal-100 p-6 rounded-xl border border-teal-200">
+                    <div class="text-center mb-4">
+                        <div class="text-3xl mb-2">🔷</div>
+                        <h3 class="text-xl font-bold text-gray-800">MgCl₂</h3>
+                        <p class="text-sm text-gray-600">Cloruro de Magnesio</p>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="bg-white p-3 rounded-lg">
+                            <p class="text-sm"><strong>Formación:</strong> Mg → Mg²⁺ + 2e⁻<br>2Cl + 2e⁻ → 2Cl⁻</p>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <p class="text-sm"><strong>Uso alimentario:</strong> Preparación de tofu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simulator Tab -->
+    <div id="simulator" class="tab-content max-w-6xl mx-auto px-6 pb-12">
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">
+                Simulador de Formación Iónica
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-lg font-semibold text-gray-700 mb-3">Selecciona un Metal:</label>
+                        <select id="metalSelect" class="w-full p-3 border border-gray-300 rounded-lg text-lg">
+                            <option value="Na,1,yellow">Sodio (Na) - 1 electrón</option>
+                            <option value="K,1,purple">Potasio (K) - 1 electrón</option>
+                            <option value="Mg,2,gray">Magnesio (Mg) - 2 electrones</option>
+                            <option value="Ca,2,orange">Calcio (Ca) - 2 electrones</option>
+                            <option value="Al,3,blue">Aluminio (Al) - 3 electrones</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-lg font-semibold text-gray-700 mb-3">Selecciona un No Metal:</label>
+                        <select id="nonMetalSelect" class="w-full p-3 border border-gray-300 rounded-lg text-lg">
+                            <option value="Cl,1,green">Cloro (Cl) - 1 electrón</option>
+                            <option value="I,1,purple">Yodo (I) - 1 electrón</option>
+                            <option value="Br,1,red">Bromo (Br) - 1 electrón</option>
+                            <option value="O,2,red">Oxígeno (O) - 2 electrones</option>
+                            <option value="S,2,yellow">Azufre (S) - 2 electrones</option>
+                        </select>
+                    </div>
+                    
+                    <button onclick="simulateReaction()" class="w-full bg-blue-600 text-white py-4 px-6 rounded-lg text-lg font-semibold hover:bg-blue-700 transition-colors">
+                        🧪 Simular Reacción
+                    </button>
+                </div>
+                
+                <div id="simulationResult" class="bg-gray-50 p-6 rounded-xl">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Resultado de la Simulación</h3>
+                    <div class="text-center text-gray-500">
+                        Selecciona los elementos y haz clic en "Simular Reacción" para ver el resultado
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab button
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('bg-gray-200', 'text-gray-700');
+            activeBtn.classList.add('bg-blue-600', 'text-white');
+        }
+        
+        function simulateReaction() {
+            const metalSelect = document.getElementById('metalSelect');
+            const nonMetalSelect = document.getElementById('nonMetalSelect');
+            const resultDiv = document.getElementById('simulationResult');
+            
+            const [metalSymbol, metalElectrons, metalColor] = metalSelect.value.split(',');
+            const [nonMetalSymbol, nonMetalElectrons, nonMetalColor] = nonMetalSelect.value.split(',');
+            
+            const metalE = parseInt(metalElectrons);
+            const nonMetalE = parseInt(nonMetalElectrons);
+            
+            // Calculate formula
+            let metalCount = nonMetalE;
+            let nonMetalCount = metalE;
+            
+            // Simplify the ratio
+            const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+            const divisor = gcd(metalCount, nonMetalCount);
+            metalCount /= divisor;
+            nonMetalCount /= divisor;
+            
+            const formula = `${metalSymbol}${metalCount > 1 ? metalCount : ''}${nonMetalSymbol}${nonMetalCount > 1 ? nonMetalCount : ''}`;
+            
+            resultDiv.innerHTML = `
+                <h3 class="text-xl font-semibold text-gray-800 mb-6 text-center">Resultado de la Simulación</h3>
+                
+                <div class="space-y-6">
+                    <div class="flex items-center justify-center space-x-6">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-${metalColor}-400 rounded-full flex items-center justify-center text-white font-bold text-xl ion-glow">
+                                ${metalSymbol}
+                            </div>
+                            <p class="text-sm mt-2 font-semibold">${metalSymbol}${'+'.repeat(metalE)}</p>
+                            <p class="text-xs text-gray-600">Cede ${metalE} electrón${metalE > 1 ? 'es' : ''}</p>
+                        </div>
+                        
+                        <div class="text-4xl text-gray-400">+</div>
+                        
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-${nonMetalColor}-500 rounded-full flex items-center justify-center text-white font-bold text-xl ion-glow">
+                                ${nonMetalSymbol}
+                            </div>
+                            <p class="text-sm mt-2 font-semibold">${nonMetalSymbol}${'-'.repeat(nonMetalE)}</p>
+                            <p class="text-xs text-gray-600">Gana ${nonMetalE} electrón${nonMetalE > 1 ? 'es' : ''}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="text-4xl text-gray-400 mb-2">↓</div>
+                        <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-4 rounded-xl">
+                            <div class="text-3xl font-bold mb-2">${formula}</div>
+                            <p class="text-sm opacity-90">Compuesto iónico formado</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-green-800 mb-2">Explicación:</h4>
+                        <p class="text-sm text-green-700">
+                            ${metalCount > 1 ? metalCount + ' átomos de ' : 'Un átomo de '} ${metalSymbol} 
+                            ${metalCount > 1 ? 'ceden' : 'cede'} ${metalE * metalCount} electrón${metalE * metalCount > 1 ? 'es' : ''} 
+                            a ${nonMetalCount > 1 ? nonMetalCount + ' átomos de ' : 'un átomo de '} ${nonMetalSymbol}, 
+                            formando el compuesto ${formula}.
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9877b4b8e3fe2fdc',t:'MTc1OTI3NzEwMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
